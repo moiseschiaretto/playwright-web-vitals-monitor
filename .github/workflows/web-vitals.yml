@@ -1,0 +1,37 @@
+name: Web Vitals Monitor
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 8 * * 1' # toda segunda-feira, acompanha a evolução ao longo do tempo
+
+jobs:
+  performance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependências
+        run: npm install
+
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Rodar suite de performance
+        run: npm test
+
+      - name: Gerar relatório HTML
+        run: npm run report
+
+      - name: Upload do relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-performance
+          path: perf-results/
+          retention-days: 30

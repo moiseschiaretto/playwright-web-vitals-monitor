@@ -1,0 +1,17 @@
+{
+  "name": "playwright-web-vitals-monitor",
+  "version": "1.0.0",
+  "description": "Monitor de Core Web Vitals (LCP, CLS, INP) e tempo de carregamento em páginas públicas, usando Playwright",
+  "type": "commonjs",
+  "scripts": {
+    "test": "npx playwright test",
+    "report": "node scripts/generate-performance-report.js",
+    "test:report": "npm run test && npm run report"
+  },
+  "keywords": ["playwright", "performance", "web-vitals", "lcp", "cls", "inp", "qa", "sdet"],
+  "author": "Moisés Chiaretto",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}
