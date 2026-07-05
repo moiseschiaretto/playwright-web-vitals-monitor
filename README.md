@@ -2,6 +2,10 @@
 
 Monitor de **Core Web Vitals** (LCP, CLS, INP) e tempo de carregamento em páginas públicas, usando Playwright.
 
+![Testes](https://img.shields.io/badge/páginas-5%20monitoradas-brightgreen)
+![Playwright](https://img.shields.io/badge/Playwright-Web%20Vitals-2EAD33)
+![CI](https://img.shields.io/badge/CI-GitHub%20Actions-blue)
+
 ## 🚀 Como Começar
 
 ```bash
@@ -22,6 +26,26 @@ npm run report      # gera perf-results/relatorio-performance.html a partir do J
 ```
 
 Depois de rodar, abra `perf-results/relatorio-performance.html` no navegador (funciona direto, sem servidor — diferente do Allure, este relatório não depende de requisições JS externas).
+
+> ℹ️ Este projeto **não usa Allure** — o relatório é um HTML autocontido, gerado pelo próprio script `generate-performance-report.js`, sem necessidade de subir servidor local nem de `allure:open`.
+
+---
+
+## 📸 Resultados de execução
+
+**Terminal (VSCode) — medição das 5 páginas, mediana de 3 execuções cada:**
+
+![Execução da suite no terminal](docs/screenshots/execucao-testes-terminal.png)
+
+**Relatório HTML — Web Vitals (5 OK, 0 lento, 0 erro):**
+
+![Relatório de performance Web Vitals](docs/screenshots/relatorio-performance.png)
+
+**Relatório HTML — exemplo com página lenta (4 OK, 1 lento, 0 erro):**
+
+![Relatório de performance com página lenta](docs/screenshots/relatorio-performance-lento.png)
+
+O status "Lento" é atribuído automaticamente quando alguma métrica ultrapassa o threshold "Good" do Google — nesse exemplo, o Full Load da Home ficou em 7.13s, acima do esperado, mesmo com LCP/CLS/INP ainda dentro do "Bom".
 
 ---
 
@@ -52,6 +76,8 @@ tests/
 scripts/
   generate-performance-report.js   # gera o relatório HTML a partir do JSON
 perf-results/              # saída (JSON + HTML), gerado a cada execução — não versionado
+docs/
+  screenshots/              # capturas de tela da execução e do relatório
 ```
 
 ## Alvo de teste
